@@ -1,0 +1,32 @@
+export const ascendancies = [
+  "Duelist",
+  "Slayer",
+  "Gladiator",
+  "Champion",
+  "Shadow",
+  "Assassin",
+  "Saboteur",
+  "Trickster",
+  "Marauder",
+  "Juggernaut",
+  "Berserker",
+  "Chieftain",
+  "Witch",
+  "Necromancer",
+  "Elementalist",
+  "Occultist",
+  "Ranger",
+  "Deadeye",
+  "Warden",
+  "Pathfinder",
+  "Templar",
+  "Inquisitor",
+  "Hierophant",
+  "Guardian",
+  "Scion",
+  "Ascendant",
+  "Reliquarian",
+  "Luminary"
+] as const;
+
+export type Ascendancy = (typeof ascendancies)[number];

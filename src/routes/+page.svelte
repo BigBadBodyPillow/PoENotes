@@ -1,41 +1,27 @@
-<script lang="ts">
-  let altPressed = $state(false);
-
-  function handleKeydown(event: KeyboardEvent) {
-    if (event.key === "Alt") {
-      event.preventDefault();
-      altPressed = true;
-    }
-  }
-
-  function handleKeyup(event: KeyboardEvent) {
-    if (event.key === "Alt") {
-      event.preventDefault();
-      altPressed = false;
-    }
-  }
-
-  function handleBlur() {
-    altPressed = false;
-  }
+<script>
+  import AltHighlightning from "#lib/components/AltHighlightning.svelte";
+  import CharacterList from "#lib/components/CharacterList/CharacterList.svelte";
 </script>
 
-<svelte:window onkeydown={handleKeydown} onkeyup={handleKeyup} onblur={handleBlur} />
-
-<div class:alt-pressed={altPressed}>
-  <h1>Welcome to SvelteKit</h1>
-  <p>
-    Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation
-  </p>
-</div>
+<AltHighlightning class="ff">
+  <CharacterList />
+</AltHighlightning>
 
 <style>
-  a {
-    text-underline-offset: 6px;
+  :root {
+    --font-20: 2rem;
+    --font-22: 2.2rem;
   }
 
-  a:hover,
-  .alt-pressed a {
-    text-decoration: underline dashed;
+  :global(body) {
+    /* display: flex;
+    justify-content: flex-end; */
+    font-variant: small-caps;
+    font-family: var(--font-space-grotesk);
+  }
+  :global(.ff) {
+    display: flex;
+    justify-content: flex-end;
+    height: 100%;
   }
 </style>
