@@ -17,7 +17,7 @@
 
 <li>
   <div class="avatar-frame">
-    <img class="avatar" src={AscendancyChieftain} alt="Chieftain" />
+    <img class="avatar" src={AscendancyChieftain} alt="Chieftain" draggable="false" />
   </div>
   <div class="info">
     <span class="name">{name}</span>
@@ -31,7 +31,7 @@
       <p class="right"><span class="league">{league}</span> League</p>
     </div>
   </div>
-  <img class="banner" src={StandardBanner} alt="Standard Banner" />
+  <img class="banner" src={StandardBanner} alt="Standard Banner" draggable="false" />
 </li>
 
 <style>
@@ -39,16 +39,33 @@
     --space: 0.25em;
     --frame-width: 5%;
     --frame-background: rgb(218, 191, 173);
+    --info-gap: 0.75rem;
+    --info-background: light-dark(
+      hsl(from var(--background) h s calc(l - 30)),
+      hsl(from var(--background) h s calc(l + 30))
+    );
 
-    background: linear-gradient(to bottom, gainsboro, gainsboro 50%, black 50%, black);
+    background-color: light-dark(
+      hsl(from var(--background) h s calc(l - 20)),
+      hsl(from var(--background) h s calc(l + 20))
+    );
     display: flex;
-    gap: 3rem;
+    gap: var(--info-gap);
 
     color: var(--accent);
     font-size: var(--font-22);
 
     -webkit-text-stroke: 1px hsl(from var(--accent) h s calc(l - 40));
     paint-order: stroke fill;
+
+    opacity: 0.5;
+    cursor: pointer;
+
+    transition: opacity 0.15s;
+  }
+
+  li:hover {
+    opacity: 1;
   }
 
   span,
@@ -92,8 +109,15 @@
 
     display: flex;
     flex-direction: column;
+    gap: calc(var(--info-gap) / 1.5);
   }
 
+  .name,
+  .bottom {
+    padding-inline: 1rem;
+
+    background-color: var(--info-background);
+  }
   .name {
     flex: 1;
     font-size: var(--font-32);
@@ -118,5 +142,9 @@
   }
   .right .league /* the league and "league" */ {
     margin-right: var(--space);
+  }
+
+  img {
+    user-select: none;
   }
 </style>
