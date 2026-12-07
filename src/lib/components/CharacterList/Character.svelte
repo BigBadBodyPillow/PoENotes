@@ -35,22 +35,24 @@
 </li>
 
 <style>
+  @property --grad-color-1 {
+    syntax: "<color>";
+    initial-value: transparent;
+    inherits: false;
+  }
+
   li {
     --space: 0.25em;
     --frame-width: 5%;
     --frame-background: rgb(218, 191, 173);
     --info-gap: 0.75rem;
     --info-background: light-dark(
-      hsl(from var(--background) h s calc(l - 30)),
-      hsl(from var(--background) h s calc(l + 30))
+      hsl(from var(--background) h s calc(l - 15)),
+      hsl(from var(--background) h s calc(l + 10))
     );
 
-    background-color: light-dark(
-      hsl(from var(--background) h s calc(l - 20)),
-      hsl(from var(--background) h s calc(l + 20))
-    );
+    background: linear-gradient(to left, var(--info-background) 10%, var(--grad-color-1));
     display: flex;
-    gap: var(--info-gap);
 
     color: var(--accent);
     font-size: var(--font-22);
@@ -58,14 +60,17 @@
     -webkit-text-stroke: 1px hsl(from var(--accent) h s calc(l - 40));
     paint-order: stroke fill;
 
-    opacity: 0.5;
+    opacity: 0.6;
     cursor: pointer;
 
-    transition: opacity 0.15s;
+    transition:
+      opacity 0.15s,
+      --grad-color-1 0.5s ease-out;
   }
 
   li:hover {
     opacity: 1;
+    --grad-color-1: var(--info-background);
   }
 
   span,
@@ -115,6 +120,7 @@
   .name,
   .bottom {
     padding-inline: 1rem;
+    margin-left: var(--info-gap);
 
     background-color: var(--info-background);
   }
@@ -146,5 +152,9 @@
 
   img {
     user-select: none;
+  }
+
+  .banner {
+    background-color: var(--info-background);
   }
 </style>
