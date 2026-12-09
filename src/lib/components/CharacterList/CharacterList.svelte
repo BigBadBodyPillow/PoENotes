@@ -8,10 +8,6 @@
       <Character name="Name" level={99} ascendancy="Chieftain" league="Standard" />
     {/each}
   </ul>
-
-  <div class="button-group">
-    <button>login</button>
-  </div>
 </div>
 
 <style>
@@ -20,7 +16,7 @@
     poe character list takes up ~ 888px of my 2560px screen so :
     888 / 2560 = 
      */
-    width: max(800px, 34.6875vw);
+    width: max(700px, 34.6875vw);
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -37,13 +33,8 @@
     flex-direction: column;
     gap: 2rem;
 
-    max-height: 90vh;
-
     overflow-y: auto;
-  }
-
-  .button-group {
-    flex: 1;
+    scrollbar-width: thin;
   }
 
   @media (max-width: 800px) {

@@ -1,9 +1,11 @@
 <script>
   import AltHighlightning from "#lib/components/AltHighlightning.svelte";
+  import CharacterInventory from "#lib/components/CharacterInventory/CharacterInventory.svelte";
   import CharacterList from "#lib/components/CharacterList/CharacterList.svelte";
 </script>
 
 <AltHighlightning class="ff">
+  <CharacterInventory />
   <CharacterList />
 </AltHighlightning>
 
@@ -21,7 +23,7 @@
   }
   :global(.ff) {
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
     height: 100%;
   }
 </style>
