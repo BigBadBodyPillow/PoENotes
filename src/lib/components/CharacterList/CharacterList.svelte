@@ -17,14 +17,10 @@
     888 / 2560 = 
      */
     width: max(700px, 34.6875vw);
-    height: 100%;
+    min-height: 0;
     display: flex;
     flex-direction: column;
 
-    background-color: light-dark(
-      hsl(from var(--background) h s calc(l - 8)),
-      hsl(from var(--background) h s calc(l + 2))
-    );
     padding: 1rem;
   }
 

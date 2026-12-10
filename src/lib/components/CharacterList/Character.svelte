@@ -46,10 +46,7 @@
     --frame-width: 5%;
     --frame-background: rgb(218, 191, 173);
     --info-gap: 0.75rem;
-    --info-background: light-dark(
-      hsl(from var(--background) h s calc(l - 15)),
-      hsl(from var(--background) h s calc(l + 10))
-    );
+    --info-background: var(--tile);
 
     background: linear-gradient(to left, var(--info-background) 10%, var(--grad-color-1));
     display: flex;

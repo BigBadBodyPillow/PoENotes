@@ -14,133 +14,91 @@
 </div>
 
 <style>
-  @property --slot-height {
-    syntax: "<number>";
-    initial-value: 1;
-    inherits: false;
-  }
-  @property --slot-width {
-    syntax: "<number>";
-    initial-value: 1;
-    inherits: false;
-  }
   .character-inventory {
-    --slot-size: 50px;
-    --item-gap: var(--spacing-10);
-
-    --gear-columns: 8;
-    --gear-rows: 6;
-
-    --horizontal-gap-count: 4;
-    --vertical-gap-count: 2;
+    --cell-size: 7rem;
+    --item-gap: 2px;
     flex: 1;
+    display: gird;
+    place-content: center;
   }
 
   .gear {
-    position: relative;
-    width: calc(
-      var(--slot-size) * var(--gear-columns) + var(--item-gap) * var(--horizontal-gap-count)
-    );
-    height: calc(var(--slot-size) * var(--gear-rows) + var(--item-gap) * var(--vertical-gap-count));
+    display: grid;
+    grid-template-columns: repeat(8, var(--cell-size));
+    grid-template-rows: repeat(6, var(--cell-size));
+    gap: var(--item-gap);
   }
-
-  /* keep specificity low to stop overrideing variables */
   :where(.gear) div {
-    --column-offset: 0;
-    --column-gap-count: 0;
-    --row-offset: 0;
-    --row-gap-count: 0;
+    display: grid;
+    place-items: center;
+    background-color: var(--background-but-slightly-different);
 
-    position: absolute;
-    left: calc(var(--slot-size) * var(--column-offset) + var(--item-gap) * var(--column-gap-count));
-    top: calc(var(--slot-size) * var(--row-offset) + var(--item-gap) * var(--row-gap-count));
-
-    background-color: rgb(87, 83, 83);
-
-    width: calc(var(--slot-size) * var(--slot-width));
-    height: calc(var(--slot-size) * var(--slot-height));
+    cursor: pointer;
+    transition: background-color 0.05s;
+  }
+  :where(.gear) div:hover {
+    background-color: var(--tile);
   }
 
   .helmet {
-    --slot-height: 2;
-    --slot-width: 2;
-    --column-offset: 3;
-    --column-gap-count: 2;
-  }
-  .chest {
-    --slot-height: 3;
-    --slot-width: 2;
-    --column-offset: 3;
-    --column-gap-count: 2;
-    --row-offset: 2;
-    --row-gap-count: 1;
-  }
-  .gloves {
-    --slot-height: 2;
-    --slot-width: 2;
-    --column-offset: 1;
-    --column-gap-count: 1;
-    --row-offset: 4;
-    --row-gap-count: 2;
+    grid-column: span 2 / span 2;
+    grid-row: span 2 / span 2;
+    grid-column-start: 4;
   }
 
-  .boots {
-    --slot-height: 2;
-    --slot-width: 2;
-    --column-offset: 5;
-    --column-gap-count: 3;
-    --row-offset: 4;
-    --row-gap-count: 2;
+  .chest {
+    grid-column: span 2 / span 2;
+    grid-row: span 3 / span 3;
+    grid-column-start: 4;
+    grid-row-start: 3;
   }
 
   .belt {
-    --slot-height: 1;
-    --slot-width: 2;
-    --column-offset: 3;
-    --column-gap-count: 2;
-    --row-offset: 5;
-    --row-gap-count: 2;
+    grid-column: span 2 / span 2;
+    grid-column-start: 4;
+    grid-row-start: 6;
   }
 
-  .amulet {
-    --slot-height: 1;
-    --slot-width: 1;
-    --column-offset: 5;
-    --column-gap-count: 3;
-    --row-offset: 2;
+  .gloves {
+    grid-column: span 2 / span 2;
+    grid-row: span 2 / span 2;
+    grid-column-start: 2;
+    grid-row-start: 5;
+  }
+
+  .boots {
+    grid-column: span 2 / span 2;
+    grid-row: span 2 / span 2;
+    grid-column-start: 6;
+    grid-row-start: 5;
   }
 
   .ring1 {
-    --slot-height: 1;
-    --slot-width: 1;
-    --column-offset: 2;
-    --column-gap-count: 1;
-    --row-offset: 3;
-    --row-gap-count: 1;
+    grid-column-start: 3;
+    grid-row-start: 4;
   }
 
   .ring2 {
-    --slot-height: 1;
-    --slot-width: 1;
-    --column-offset: 5;
-    --column-gap-count: 3;
-    --row-offset: 3;
-    --row-gap-count: 1;
+    grid-column-start: 6;
+    grid-row-start: 4;
+  }
+
+  .amulet {
+    grid-column-start: 6;
+    grid-row-start: 3;
   }
 
   .weapon1 {
-    --slot-height: 3;
-    --slot-width: 2;
-    --row-offset: 1;
-    --row-gap-count: 1;
+    grid-column: span 2 / span 2;
+    grid-row: span 3 / span 3;
+    grid-column-start: 1;
+    grid-row-start: 2;
   }
 
   .weapon2 {
-    --slot-height: 3;
-    --slot-width: 2;
-    --column-offset: 6;
-    --column-gap-count: 4;
-    --row-offset: 1;
-    --row-gap-count: 1;
+    grid-column: span 2 / span 2;
+    grid-row: span 3 / span 3;
+    grid-column-start: 7;
+    grid-row-start: 2;
   }
 </style>
