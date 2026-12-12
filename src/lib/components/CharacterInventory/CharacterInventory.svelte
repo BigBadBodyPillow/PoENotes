@@ -11,6 +11,15 @@
     <div class="weapon weapon1">weapon1</div>
     <div class="weapon weapon2">weapon2</div>
   </div>
+  <div class="flasks-and-charms">
+    <div class="life flask">life flask</div>
+    <div class="charms">
+      <div class="charm charm1">charm1</div>
+      <div class="charm charm2">charm2</div>
+      <div class="charm charm3">charm3</div>
+    </div>
+    <div class="mana flask">mana flask</div>
+  </div>
 </div>
 
 <style>
